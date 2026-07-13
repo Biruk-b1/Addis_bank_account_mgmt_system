@@ -1,72 +1,36 @@
-# ---------------------------------------------------------
-# Exercise 1: Book class
-# ---------------------------------------------------------
-class Book:
-    def __init__(self, title, author, pages):
-        self.title = title
-        self.author = author
-        self.pages = pages
-
-    def describe(self):
-        print(f"'{self.title}' by {self.author} - {self.pages} pages")
-
-
-book1 = Book("The Hobbit", "J.R.R. Tolkien", 310)
-book2 = Book("Atomic Habits", "James Clear", 320)
-
-book1.describe()
-book2.describe()
-
-
-# ---------------------------------------------------------
-# Exercise 2: Product class
-# ---------------------------------------------------------
-class Product:
-    def __init__(self, name, price, quantity):
-        self.name = name
-        self.price = price  # in ETB
-        self.__quantity = quantity  # private now
+class Account:
+    def init(self, owner, account_number, balance=0):
+        self.owner = owner
+        self.account_number = account_number
+        self.__balance = balance
 
     @property
-    def quantity(self):
-        return self.__quantity
+    def balance(self):
+        return self.__balance
 
-    def restock(self, n):
-        self.__quantity += n
-        print(f"Restocked {n}. New quantity of {self.name}: {self.__quantity}")
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("Deposit amount must be positive")
+        self.__balance += amount
 
-    def sell(self, n):
-        if n > self.__quantity:
-            print(f"Cannot sell {n}. Only {self.__quantity} left of {self.name}.")
-            return
-        self.__quantity -= n
-        print(f"Sold {n}. New quantity of {self.name}: {self.__quantity}")
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("Withdrawal amount must be positive")
+        if amount > self.__balance:
+            raise ValueError("Insufficient funds")
+        self.__balance -= amount
 
-
-product1 = Product("Notebook", 55, 10)
-product1.restock(5)
-product1.sell(3)
-print("Quantity via property:", product1.quantity)
-
-# Try to oversell to test the guard
-product1.sell(100)
+    def statement(self):
+        print(f"{self.owner} ({self.account_number}): {self.balance} ETB")
 
 
-# ---------------------------------------------------------
-# Exercise 5: Prove independence between objects
-# ---------------------------------------------------------
-pen = Product("Pen", 15, 50)
-eraser = Product("Eraser", 10, 30)
-ruler = Product("Ruler", 20, 20)
+# Create two accounts and test them
+account1 = Account("Almaz Bekele", "CBE-1001", 1500)
+account2 = Account("Dawit Tesfaye", "CBE-1002", 800)
 
-print("\nBefore changing pen:")
-print(pen.name, pen.quantity)
-print(eraser.name, eraser.quantity)
-print(ruler.name, ruler.quantity)
+account1.deposit(500)
+account1.withdraw(200)
+account1.statement()
 
-pen.sell(45)  # only touch pen
-
-print("\nAfter selling 45 pens:")
-print(pen.name, pen.quantity)      # changed
-print(eraser.name, eraser.quantity)  # unaffected
-print(ruler.name, ruler.quantity)    # unaffected
+account2.deposit(300)
+account2.statement()
